@@ -1,0 +1,17 @@
+
+/*
+|--------------------------------------------------------------------------
+| Konfigurasi Tailwind CSS
+|--------------------------------------------------------------------------
+| File ini digunakan untuk memuat fitur utama Tailwind CSS
+| agar utility classes dapat digunakan pada tampilan ANTEA.
+*/
+
+/* Memuat style dasar Tailwind CSS, termasuk reset elemen HTML. */
+@tailwind base;
+
+/* Memuat komponen CSS dari Tailwind CSS. */
+@tailwind components;
+
+/* Memuat utility classes untuk styling elemen HTML. */
+@tailwind utilities;
