@@ -8,35 +8,35 @@
         <!-- Token keamanan untuk melindungi request dari CSRF. -->
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <!-- Menentukan judul halaman aplikasi. -->
+        <!-- Judul aplikasi. -->
         <title>ANTEA - Modern Casual Dining</title>
 
-        <!-- Memuat font Figtree dari Bunny Fonts. -->
+        <!-- Memuat font utama ANTEA. -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=cormorant-garamond:400,500,600,700,400i,500i,600i,700i|manrope:400,500,600,700,800&display=swap" rel="stylesheet">
 
-        <!-- Memuat file CSS dan JavaScript melalui Laravel Vite. -->
+        <!-- Memuat aset CSS dan JavaScript melalui Vite. -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
 
-    <body class="font-sans antialiased bg-gray-50 text-gray-800">
+    <body class="antialiased bg-[#FAF7F2] text-[#30251F]">
 
-        <!-- Container utama dengan tinggi minimal satu layar. -->
-        <div class="min-h-screen bg-gray-50">
+        <!-- Container utama aplikasi. -->
+        <div class="min-h-screen bg-[#FAF7F2]">
 
-            <!-- Memanggil komponen navigasi dari layouts/navigation.blade.php. -->
+            <!-- Navigasi utama aplikasi. -->
             @include('layouts.navigation')
 
-            <!-- Menampilkan heading halaman jika variabel header tersedia. -->
+            <!-- Heading halaman jika tersedia. -->
             @isset($header)
-                <header class="bg-white border-b border-gray-200">
+                <header class="bg-white border-b border-[#E9E0D5]">
                     <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
                 </header>
             @endisset
 
-            <!-- Area utama untuk menampilkan konten setiap halaman. -->
+            <!-- Area konten setiap halaman. -->
             <main class="min-h-[calc(100vh-64px)]">
                 {{ $slot }}
             </main>
@@ -47,7 +47,6 @@
         <!-- GLOBAL SWEETALERT2 NOTIFICATIONS       -->
         <!-- ====================================== -->
 
-        <!-- Menjalankan notifikasi setelah halaman selesai dimuat. -->
         <script>
             document.addEventListener('DOMContentLoaded', function () {
 

@@ -12,18 +12,26 @@
 
             {{-- Logo mengarahkan pengguna ke halaman utama. --}}
             <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0 group">
-                <div class="w-12 h-12 bg-[#30251F] flex items-center justify-center group-hover:bg-[#805B3D] transition duration-300">
-                    <span class="font-serif text-3xl text-[#D6A56D]">A</span>
+
+                {{-- Menampilkan logo monogram A ANTEA. --}}
+                <div class="w-14 h-14 shrink-0 overflow-hidden rounded-full bg-[#161616]">
+                    <img
+                        src="{{ asset('images/antea-logo.webp') }}"
+                        alt="Logo ANTEA"
+                        class="w-full h-full object-cover scale-[1.45] transition duration-300 group-hover:scale-[1.55]"
+                    >
                 </div>
 
+                {{-- Nama dan identitas restoran. --}}
                 <div>
-                    <h1 class="font-serif text-2xl tracking-[0.16em] text-[#30251F]">
+                    <h1 class="font-serif text-2xl tracking-[0.16em] text-[#710014]">
                         ANTEA
                     </h1>
-                    <p class="text-[9px] tracking-[0.25em] text-[#9A806B] uppercase">
+                    <p class="text-[9px] tracking-[0.25em] text-[#B39171] uppercase">
                         Modern Casual Dining
                     </p>
                 </div>
+
             </a>
 
             {{-- ====================================== --}}

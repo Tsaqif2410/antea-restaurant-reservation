@@ -1,71 +1,87 @@
-{{-- Menggunakan layout utama aplikasi ANTEA. --}}
+
+{{-- Menggunakan layout utama aplikasi ANTEA agar halaman Home memiliki navbar dan struktur tampilan yang sama dengan halaman lainnya. --}}
 <x-app-layout>
 
     {{-- ========================================== --}}
     {{-- HERO SECTION                              --}}
     {{-- ========================================== --}}
-    {{-- Bagian pembuka yang menampilkan identitas dan pesan utama ANTEA. --}}
-    <section class="relative min-h-[620px] flex items-center overflow-hidden bg-[#211B17]">
 
-        {{-- Gambar latar dan overlay untuk memperjelas teks. --}}
+    {{-- Bagian pembuka halaman yang menampilkan foto restoran, identitas ANTEA, dan tombol navigasi utama. --}}
+    <section class="relative min-h-[680px] flex items-center overflow-hidden bg-[#211B17]">
+
+        {{-- Menampilkan foto utama restoran sebagai latar belakang Hero Section. --}}
         <div class="absolute inset-0">
             <img
                 src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85"
-                alt="Interior restoran ANTEA"
-                class="w-full h-full object-cover opacity-45"
+                alt="Suasana bersantap di restoran ANTEA"
+                class="w-full h-full object-cover object-center"
             >
-            <div class="absolute inset-0 bg-gradient-to-r from-[#211B17]/95 via-[#211B17]/70 to-transparent"></div>
+
+            {{-- Memberikan lapisan gelap pada gambar agar tulisan tetap mudah dibaca. --}}
+            <div class="absolute inset-0 bg-gradient-to-r from-[#211B17]/90 via-[#211B17]/55 to-[#211B17]/10"></div>
+            <div class="absolute inset-0 bg-[#211B17]/15"></div>
         </div>
 
-        {{-- Konten utama hero section. --}}
-        <div class="relative max-w-7xl mx-auto px-6 lg:px-10 w-full py-28">
-            <div class="max-w-2xl">
+        {{-- Mengatur posisi dan lebar konten utama pada bagian Hero. --}}
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 py-32">
 
-                {{-- Label sambutan untuk pengunjung. --}}
-                <p class="text-[#D6A56D] uppercase tracking-[0.35em] text-sm mb-6">
-                    Welcome to ANTEA
-                </p>
+            <div class="max-w-3xl">
 
-                {{-- Judul utama halaman Home. --}}
-                <h1 class="font-serif text-5xl md:text-7xl text-white leading-tight mb-7">
+                {{-- Menampilkan identitas singkat restoran di atas judul utama. --}}
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="w-10 h-px bg-[#D6A56D]"></span>
+                    <p class="text-[#D6A56D] uppercase tracking-[0.3em] text-xs">
+                        A Dining Experience by ANTEA
+                    </p>
+                </div>
+
+                {{-- Judul utama halaman yang menjadi fokus visual Hero Section. --}}
+                <h1 class="font-serif text-6xl sm:text-7xl lg:text-8xl text-white leading-[0.95] mb-8">
                     Good Food,<br>
-                    <span class="italic text-[#D6A56D]">Great Moments.</span>
+                    <span class="italic text-[#D6A56D]">Good Company.</span>
                 </h1>
 
-                {{-- Deskripsi singkat konsep restoran. --}}
-                <p class="text-gray-200 text-base md:text-lg leading-relaxed max-w-xl mb-10">
-                    Sebuah pengalaman bersantap yang menghadirkan cita rasa istimewa,
-                    suasana hangat, dan momen berharga bersama orang terdekat.
+                {{-- Deskripsi singkat untuk memperkenalkan konsep dan pengalaman bersantap di ANTEA. --}}
+                <p class="text-[#F0E9E1] text-sm md:text-base leading-8 max-w-lg mb-10">
+                    Hidangan istimewa, suasana yang hangat, dan waktu
+                    berkualitas bersama orang-orang yang berarti.
+                    Temukan pengalaman bersantap bersama ANTEA.
                 </p>
 
-                {{-- Tombol navigasi menuju menu dan reservasi. --}}
-                <div class="flex flex-wrap gap-4">
+                {{-- Menyediakan tombol menuju halaman daftar menu dan halaman reservasi. --}}
+                <div class="flex flex-wrap items-center gap-6">
+
+                    {{-- Mengarahkan pengunjung ke halaman seluruh menu restoran. --}}
                     <a href="{{ route('menus.index') }}"
-                       class="bg-[#B77B45] hover:bg-[#986237] text-white px-8 py-4 text-sm font-semibold tracking-wide transition duration-300">
-                        JELAJAHI MENU
+                       class="inline-block bg-[#B77B45] hover:bg-[#986237] text-white px-8 py-4 text-xs tracking-[0.15em] font-semibold transition duration-300">
+                        EXPLORE OUR MENU
                     </a>
 
-                    {{-- Pengguna login diarahkan ke form reservasi. --}}
+                    {{-- Memeriksa status autentikasi pengguna sebelum menentukan tujuan tombol reservasi. --}}
                     @auth
+                        {{-- Pengguna yang sudah login langsung diarahkan ke formulir pembuatan reservasi. --}}
                         <a href="{{ route('reservations.create') }}"
-                           class="border border-white/70 hover:bg-white hover:text-[#211B17] text-white px-8 py-4 text-sm font-semibold tracking-wide transition duration-300">
-                            BUAT RESERVASI
+                           class="inline-block text-white border-b border-[#D6A56D] pb-2 text-xs tracking-[0.15em] hover:text-[#D6A56D] transition">
+                            RESERVE A TABLE →
                         </a>
-                    {{-- Pengguna yang belum login diarahkan ke halaman Login. --}}
                     @else
+                        {{-- Pengguna yang belum login diarahkan ke halaman login sebelum melakukan reservasi. --}}
                         <a href="{{ route('login') }}"
-                           class="border border-white/70 hover:bg-white hover:text-[#211B17] text-white px-8 py-4 text-sm font-semibold tracking-wide transition duration-300">
-                            BUAT RESERVASI
+                           class="inline-block text-white border-b border-[#D6A56D] pb-2 text-xs tracking-[0.15em] hover:text-[#D6A56D] transition">
+                            RESERVE A TABLE →
                         </a>
                     @endauth
+
                 </div>
 
             </div>
         </div>
 
-        {{-- Identitas konsep restoran pada bagian bawah hero. --}}
-        <div class="absolute bottom-8 right-10 hidden md:block text-white/70 text-xs tracking-[0.3em]">
-            MODERN CASUAL DINING
+        {{-- Menampilkan keterangan konsep restoran pada bagian kanan bawah Hero Section. --}}
+        <div class="absolute bottom-8 right-10 hidden md:block text-white/70">
+            <p class="text-[10px] tracking-[0.3em] uppercase">
+                Modern Casual Dining
+            </p>
         </div>
 
     </section>
@@ -74,265 +90,476 @@
     {{-- ========================================== --}}
     {{-- ABOUT SECTION                             --}}
     {{-- ========================================== --}}
-    {{-- Menjelaskan konsep dan cerita singkat restoran ANTEA. --}}
-    <section class="py-24 bg-[#FAF7F2]">
+
+    {{-- Bagian pengenalan restoran yang berisi foto, identitas, dan cerita singkat ANTEA. --}}
+    <section class="bg-[#FAF7F2] py-24 lg:py-32">
+
         <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
-            <div class="grid md:grid-cols-2 gap-14 items-center">
+            {{-- Menggunakan pembagian kolom agar gambar dan deskripsi memiliki komposisi yang tidak monoton. --}}
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-                {{-- Menampilkan gambar suasana restoran. --}}
-                <div class="relative">
-                    <img
-                        src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85"
-                        alt="Suasana restoran"
-                        class="w-full h-[420px] object-cover"
-                    >
+                {{-- Area fotografi untuk menampilkan suasana restoran. --}}
+                <div class="lg:col-span-7 relative">
 
-                    {{-- Identitas ANTEA pada bagian gambar. --}}
-                    <div class="absolute -bottom-6 -right-4 md:-right-6 bg-[#35271F] text-white p-7">
-                        <p class="font-serif text-3xl text-[#D6A56D]">ANTEА</p>
-                        <p class="text-xs tracking-widest mt-2">MODERN CASUAL DINING</p>
+                    <div class="relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85"
+                            alt="Interior dan suasana restoran"
+                            class="w-full h-[380px] md:h-[500px] object-cover"
+                        >
+
+                        {{-- Menampilkan nama dan konsep restoran sebagai identitas pada foto. --}}
+                        <div class="absolute bottom-0 left-0 bg-[#30251F] text-white px-7 py-5">
+                            <p class="font-serif text-3xl text-[#D6A56D]">
+                                ANTEA
+                            </p>
+                            <p class="text-[9px] tracking-[0.25em] uppercase mt-1">
+                                Modern Casual Dining
+                            </p>
+                        </div>
                     </div>
+
                 </div>
 
-                {{-- Deskripsi dan informasi konsep restoran. --}}
-                <div class="md:pl-8 pt-5">
-                    <p class="text-[#B77B45] uppercase tracking-[0.3em] text-xs font-semibold mb-4">
-                        Our Story
-                    </p>
+                {{-- Area teks yang menjelaskan cerita dan konsep restoran ANTEA. --}}
+                <div class="lg:col-span-5 lg:pl-4">
 
-                    <h2 class="font-serif text-4xl md:text-5xl text-[#30251F] leading-tight mb-7">
-                        More Than Just<br>
-                        <span class="italic text-[#A87348]">A Dining Place.</span>
+                    {{-- Label kecil sebagai pengenal bagian cerita restoran. --}}
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-8 h-px bg-[#B77B45]"></span>
+                        <p class="text-[#A87348] uppercase tracking-[0.3em] text-[10px] font-semibold">
+                            Our Story
+                        </p>
+                    </div>
+
+                    {{-- Judul pengenalan restoran menggunakan tipografi serif. --}}
+                    <h2 class="font-serif text-5xl md:text-6xl text-[#30251F] leading-[1.05] mb-8">
+                        More Than Just
+                        <span class="italic text-[#A87348] block">
+                            A Dining Place.
+                        </span>
                     </h2>
 
-                    <p class="text-gray-600 leading-8 mb-5">
+                    {{-- Paragraf pertama berisi pengenalan konsep dan pilihan hidangan restoran. --}}
+                    <p class="text-[#75685E] text-sm leading-8 mb-5">
                         ANTEA merupakan restoran dengan konsep modern casual dining
                         yang menghadirkan berbagai pilihan hidangan dan minuman
                         berkualitas dalam suasana yang nyaman.
                     </p>
 
-                    <p class="text-gray-600 leading-8 mb-8">
+                    {{-- Paragraf kedua menjelaskan nilai dan pengalaman yang ingin dihadirkan restoran. --}}
+                    <p class="text-[#75685E] text-sm leading-8 mb-9">
                         Kami percaya bahwa makanan yang baik akan terasa lebih istimewa
                         ketika dinikmati bersama keluarga, teman, dan orang-orang terdekat.
                     </p>
 
-                    {{-- Tautan menuju halaman seluruh menu. --}}
+                    {{-- Mengarahkan pengunjung ke halaman daftar menu untuk melihat pilihan hidangan. --}}
                     <a href="{{ route('menus.index') }}"
-                       class="inline-block border-b-2 border-[#B77B45] pb-2 text-[#35271F] font-semibold hover:text-[#B77B45] transition">
-                        Discover Our Menu →
+                       class="inline-flex items-center gap-4 text-[#30251F] text-xs font-semibold tracking-wide group">
+
+                        Discover Our Menu
+
+                        {{-- Memberikan efek pergeseran pada ikon panah ketika tautan diarahkan kursor. --}}
+                        <span class="text-[#B77B45] group-hover:translate-x-2 transition duration-300">
+                            →
+                        </span>
+
                     </a>
+
+                    {{-- Garis dekoratif untuk melengkapi tampilan tautan. --}}
+                    <div class="w-20 h-px bg-[#B77B45] mt-3"></div>
+
                 </div>
 
             </div>
+
         </div>
+
     </section>
 
 
     {{-- ========================================== --}}
-    {{-- FEATURED MENU SECTION                     --}}
+    {{-- SIGNATURE MENU SECTION                    --}}
     {{-- ========================================== --}}
-    {{-- Menampilkan daftar menu unggulan dari database. --}}
-    <section class="py-24 bg-white">
+
+    {{-- Bagian yang menampilkan beberapa menu pilihan dari database restoran. --}}
+    <section class="bg-white py-24 lg:py-32">
+
         <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
-            {{-- Judul dan deskripsi bagian menu unggulan. --}}
-            <div class="text-center mb-14">
-                <p class="text-[#B77B45] uppercase tracking-[0.3em] text-xs font-semibold mb-4">
-                    Taste the Difference
+            {{-- Judul dan deskripsi singkat untuk memperkenalkan pilihan menu restoran. --}}
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-8 h-px bg-[#B77B45]"></span>
+                        <p class="text-[#A87348] uppercase tracking-[0.3em] text-[10px] font-semibold">
+                            From Our Kitchen
+                        </p>
+                    </div>
+
+                    {{-- Judul bagian menu unggulan. --}}
+                    <h2 class="font-serif text-5xl md:text-6xl text-[#30251F]">
+                        Signature
+                        <span class="italic text-[#A87348]">Selection.</span>
+                    </h2>
+                </div>
+
+                {{-- Deskripsi singkat mengenai pilihan hidangan yang ditampilkan. --}}
+                <p class="text-[#82766C] text-sm leading-7 max-w-xs">
+                    Pilihan hidangan yang disiapkan untuk melengkapi
+                    pengalaman bersantap Anda bersama ANTEA.
                 </p>
 
-                <h2 class="font-serif text-4xl md:text-5xl text-[#30251F] mb-5">
-                    Our Signature Menu
-                </h2>
-
-                <p class="text-gray-500 max-w-xl mx-auto leading-relaxed">
-                    Temukan pilihan hidangan favorit yang disiapkan
-                    untuk melengkapi pengalaman bersantap Anda.
-                </p>
             </div>
 
-            {{-- Mengatur tampilan daftar menu dalam bentuk grid responsif. --}}
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
-                {{-- Melakukan perulangan untuk setiap data menu yang dikirim controller. --}}
+            {{-- Menampilkan data menu yang dikirim dari controller melalui variabel $menus. --}}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-12">
+
+                {{-- Melakukan perulangan untuk menampilkan setiap data menu dari database. --}}
                 @forelse ($menus as $menu)
 
-                    <div class="group bg-[#FAF7F2] overflow-hidden hover:shadow-xl transition duration-500">
+                    {{-- Memeriksa apakah data menu yang sedang ditampilkan merupakan menu pertama. --}}
+                    @if ($loop->first)
 
-                        {{-- Area gambar menu. --}}
-                        <div class="relative h-64 overflow-hidden bg-[#E9E1D8]">
+                        {{-- Menu pertama diberikan tampilan lebih besar sebagai menu unggulan. --}}
+                        <div class="lg:col-span-2 grid md:grid-cols-2 bg-[#FAF7F2]">
 
-                            {{-- Memeriksa apakah menu memiliki gambar. --}}
-                            @if ($menu->image)
-                                <img
-                                    src="{{ asset('storage/' . $menu->image) }}"
-                                    alt="{{ $menu->name }}"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-                                >
-                            {{-- Menampilkan tampilan pengganti jika gambar tidak tersedia. --}}
-                            @else
-                                <div class="w-full h-full flex flex-col items-center justify-center text-[#9A897A]">
-                                    <span class="font-serif text-3xl">ANTEА</span>
-                                    <span class="text-xs tracking-[0.3em] mt-2">SIGNATURE DINING</span>
+                            {{-- Area gambar untuk menu unggulan. --}}
+                            <div class="relative h-[300px] md:h-[420px] overflow-hidden bg-[#E9E1D8]">
+
+                                {{-- Memeriksa apakah menu memiliki file gambar yang tersimpan. --}}
+                                @if ($menu->image)
+
+                                    {{-- Menampilkan gambar menu dari folder storage apabila tersedia. --}}
+                                    <img
+                                        src="{{ asset('storage/' . $menu->image) }}"
+                                        alt="{{ $menu->name }}"
+                                        class="w-full h-full object-cover hover:scale-105 transition duration-700"
+                                    >
+
+                                @else
+
+                                    {{-- Menampilkan identitas ANTEA sebagai pengganti apabila gambar menu belum tersedia. --}}
+                                    <div class="w-full h-full flex items-center justify-center">
+                                        <span class="font-serif text-3xl text-[#9A897A]">
+                                            ANTEA
+                                        </span>
+                                    </div>
+
+                                @endif
+
+                                {{-- Memberikan label agar pengunjung mengetahui bahwa menu tersebut merupakan menu unggulan. --}}
+                                <div class="absolute top-5 left-5 bg-[#30251F] text-[#D6A56D] px-4 py-2 text-[10px] tracking-widest uppercase">
+                                    Featured Dish
                                 </div>
-                            @endif
 
-                            {{-- Menampilkan kategori menu. --}}
-                            <div class="absolute top-4 left-4 bg-[#35271F] text-white text-xs px-4 py-2 tracking-wide">
-                                {{ $menu->category->name }}
+                            </div>
+
+                            {{-- Area informasi yang menampilkan kategori, nama, deskripsi, dan harga menu unggulan. --}}
+                            <div class="flex flex-col justify-center p-8 md:p-12">
+
+                                {{-- Menampilkan nama kategori menu berdasarkan relasi kategori pada database. --}}
+                                <p class="text-[#A87348] uppercase tracking-[0.25em] text-[10px] mb-6">
+                                    {{ $menu->category->name }}
+                                </p>
+
+                                {{-- Menampilkan nama menu unggulan. --}}
+                                <h3 class="font-serif text-4xl md:text-5xl text-[#30251F] mb-5">
+                                    {{ $menu->name }}
+                                </h3>
+
+                                {{-- Menampilkan deskripsi menu yang tersimpan di database. --}}
+                                <p class="text-[#82766C] text-sm leading-8 mb-9">
+                                    {{ $menu->description }}
+                                </p>
+
+                                {{-- Memisahkan informasi harga dan tombol detail menu dengan garis pembatas. --}}
+                                <div class="border-t border-[#DED4C8] pt-6 flex items-center justify-between gap-4">
+
+                                    {{-- Menampilkan harga menu dengan format mata uang Rupiah. --}}
+                                    <div>
+                                        <p class="text-[9px] uppercase tracking-widest text-[#9A897A] mb-2">
+                                            Price
+                                        </p>
+
+                                        <p class="text-[#A87348] font-semibold">
+                                            Rp {{ number_format($menu->price, 0, ',', '.') }}
+                                        </p>
+                                    </div>
+
+                                    {{-- Mengarahkan pengunjung ke halaman detail menu berdasarkan ID menu yang dipilih. --}}
+                                    <a href="{{ route('menus.show', $menu->id) }}"
+                                       class="bg-[#30251F] hover:bg-[#604634] text-white px-5 py-3 text-[10px] tracking-widest transition duration-300">
+                                        VIEW DETAIL →
+                                    </a>
+
+                                </div>
+
                             </div>
 
                         </div>
 
-                        {{-- Informasi nama, deskripsi, dan harga menu. --}}
-                        <div class="p-7">
+                    @else
 
-                            <h3 class="font-serif text-2xl text-[#30251F] mb-3">
-                                {{ $menu->name }}
-                            </h3>
+                        {{-- Menu selain menu pertama ditampilkan menggunakan tampilan editorial yang lebih sederhana. --}}
+                        <article class="group border-b border-[#E9E0D5] pb-6">
 
-                            <p class="text-gray-500 text-sm leading-6 min-h-[48px]">
-                                {{ $menu->description }}
-                            </p>
+                            {{-- Gambar menu dapat diklik untuk membuka halaman detail menu tersebut. --}}
+                            <a href="{{ route('menus.show', $menu->id) }}"
+                               class="block overflow-hidden bg-[#E9E1D8]">
 
-                            <div class="flex items-center justify-between mt-7 pt-5 border-t border-[#E7DDD1]">
+                                {{-- Memeriksa ketersediaan gambar untuk setiap menu. --}}
+                                @if ($menu->image)
 
-                                {{-- Mengubah harga menjadi format Rupiah. --}}
-                                <p class="text-[#9A6338] font-semibold">
-                                    Rp {{ number_format($menu->price, 0, ',', '.') }}
+                                    {{-- Menampilkan gambar menu dari folder storage. --}}
+                                    <img
+                                        src="{{ asset('storage/' . $menu->image) }}"
+                                        alt="{{ $menu->name }}"
+                                        class="w-full h-[260px] object-cover group-hover:scale-105 transition duration-700"
+                                    >
+
+                                @else
+
+                                    {{-- Menampilkan tulisan ANTEA apabila menu belum memiliki gambar. --}}
+                                    <div class="w-full h-[260px] flex items-center justify-center">
+                                        <span class="font-serif text-3xl text-[#9A897A]">
+                                            ANTEA
+                                        </span>
+                                    </div>
+
+                                @endif
+
+                            </a>
+
+                            {{-- Informasi kategori, nama, deskripsi, dan harga menu lainnya. --}}
+                            <div class="pt-5">
+
+                                {{-- Menampilkan kategori dari masing-masing menu. --}}
+                                <p class="text-[#A87348] text-[10px] uppercase tracking-[0.2em] mb-3">
+                                    {{ $menu->category->name }}
                                 </p>
 
-                                {{-- Menuju halaman detail berdasarkan ID menu. --}}
+                                <div class="flex items-start justify-between gap-4">
+
+                                    <div>
+
+                                        {{-- Menampilkan nama menu. --}}
+                                        <h3 class="font-serif text-3xl text-[#30251F] mb-3">
+                                            {{ $menu->name }}
+                                        </h3>
+
+                                        {{-- Menampilkan deskripsi menu dari database. --}}
+                                        <p class="text-[#82766C] text-xs leading-6 max-w-md">
+                                            {{ $menu->description }}
+                                        </p>
+
+                                    </div>
+
+                                    {{-- Menampilkan harga menu dalam format Rupiah tanpa angka desimal. --}}
+                                    <p class="text-[#A87348] text-sm font-semibold whitespace-nowrap">
+                                        Rp {{ number_format($menu->price, 0, ',', '.') }}
+                                    </p>
+
+                                </div>
+
+                                {{-- Tautan untuk membuka halaman detail dari menu yang dipilih. --}}
                                 <a href="{{ route('menus.show', $menu->id) }}"
-                                   class="text-sm font-semibold text-[#35271F] hover:text-[#B77B45] transition">
-                                    Lihat Detail →
+                                   class="inline-block mt-5 text-[#30251F] text-[10px] font-semibold tracking-widest border-b border-[#B77B45] pb-2 hover:text-[#B77B45] transition">
+                                    DISCOVER DISH →
                                 </a>
 
                             </div>
-                        </div>
 
-                    </div>
+                        </article>
 
-                {{-- Menampilkan pesan jika belum ada data menu. --}}
+                    @endif
+
+                {{-- Jika data menu kosong, tampilkan pesan bahwa belum ada menu yang tersedia. --}}
                 @empty
 
-                    <p class="text-gray-500 text-center col-span-3">
-                        Belum ada menu yang tersedia.
-                    </p>
+                    <div class="lg:col-span-2 text-center py-16">
+                        <p class="font-serif text-3xl text-[#30251F] mb-3">
+                            Our menu is being prepared.
+                        </p>
+
+                        <p class="text-[#82766C] text-sm">
+                            Belum ada menu yang tersedia saat ini.
+                        </p>
+                    </div>
 
                 @endforelse
 
             </div>
 
-            {{-- Tombol menuju halaman daftar seluruh menu. --}}
-            <div class="text-center mt-14">
+
+            {{-- Tombol untuk melihat seluruh daftar menu yang tersedia di restoran. --}}
+            <div class="mt-16 text-center">
+
                 <a href="{{ route('menus.index') }}"
-                   class="inline-block bg-[#35271F] hover:bg-[#604634] text-white px-10 py-4 text-sm tracking-widest transition duration-300">
-                    VIEW ALL MENU
+                   class="inline-block border border-[#30251F] text-[#30251F] hover:bg-[#30251F] hover:text-white px-10 py-4 text-[10px] tracking-[0.2em] font-semibold transition duration-300">
+                    EXPLORE ALL MENUS
                 </a>
+
             </div>
 
         </div>
+
     </section>
 
 
     {{-- ========================================== --}}
     {{-- RESERVATION SECTION                       --}}
     {{-- ========================================== --}}
-    {{-- Bagian ajakan kepada pengunjung untuk melakukan reservasi. --}}
-    <section class="relative py-24 bg-[#30251F] overflow-hidden">
 
-        {{-- Gambar latar dengan transparansi. --}}
-        <div class="absolute inset-0 opacity-20">
+    {{-- Bagian ajakan kepada pengunjung untuk melakukan reservasi meja di restoran ANTEA. --}}
+    <section class="relative overflow-hidden bg-[#30251F]">
+
+        {{-- Menggunakan foto suasana restoran sebagai latar belakang bagian reservasi. --}}
+        <div class="absolute inset-0">
             <img
-                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80"
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85"
                 alt=""
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover opacity-30"
             >
+
+            {{-- Menambahkan overlay gelap agar teks reservasi tetap terlihat jelas. --}}
+            <div class="absolute inset-0 bg-[#211B17]/55"></div>
         </div>
 
-        <div class="relative max-w-4xl mx-auto px-6 text-center">
+        {{-- Mengatur posisi konten reservasi agar berada di tengah halaman. --}}
+        <div class="relative max-w-5xl mx-auto px-6 py-28 text-center">
 
-            {{-- Judul dan deskripsi ajakan reservasi. --}}
-            <p class="text-[#D6A56D] uppercase tracking-[0.35em] text-xs mb-5">
+            {{-- Label pengantar pada bagian reservasi. --}}
+            <p class="text-[#D6A56D] uppercase tracking-[0.3em] text-[10px] mb-7">
                 Your Table Awaits
             </p>
 
-            <h2 class="font-serif text-4xl md:text-6xl text-white mb-7">
-                Make Every Moment Special.
+            {{-- Judul utama yang mengajak pengunjung untuk melakukan reservasi. --}}
+            <h2 class="font-serif text-5xl md:text-7xl text-white leading-tight mb-7">
+                A Table Is Waiting
+                <span class="italic text-[#D6A56D] block">
+                    For You.
+                </span>
             </h2>
 
-            <p class="text-gray-300 leading-relaxed max-w-2xl mx-auto mb-10">
-                Nikmati pengalaman bersantap yang berkesan bersama ANTEA.
-                Pesan meja Anda sekarang dan jadikan setiap momen lebih istimewa.
+            {{-- Penjelasan singkat mengenai pengalaman bersantap yang ditawarkan ANTEA. --}}
+            <p class="text-[#E8DED3] text-sm leading-8 max-w-xl mx-auto mb-10">
+                Luangkan waktu untuk menikmati hidangan dan suasana bersama
+                orang-orang terdekat. Rencanakan kunjungan Anda bersama ANTEA.
             </p>
 
-            {{-- Pengguna login langsung diarahkan ke form reservasi. --}}
+            {{-- Memeriksa status login sebelum menentukan halaman tujuan reservasi. --}}
             @auth
+
+                {{-- Pengguna yang sudah login dapat langsung menuju formulir reservasi. --}}
                 <a href="{{ route('reservations.create') }}"
-                   class="inline-block bg-[#B77B45] hover:bg-[#986237] text-white px-10 py-4 text-sm font-semibold tracking-widest transition duration-300">
+                   class="inline-block bg-[#D6A56D] hover:bg-[#B77B45] text-[#30251F] px-9 py-4 text-[10px] tracking-[0.2em] font-semibold transition duration-300">
                     RESERVE YOUR TABLE
                 </a>
-            {{-- Pengguna tamu diarahkan ke halaman Login terlebih dahulu. --}}
+
             @else
+
+                {{-- Pengguna yang belum login harus masuk ke akun terlebih dahulu. --}}
                 <a href="{{ route('login') }}"
-                   class="inline-block bg-[#B77B45] hover:bg-[#986237] text-white px-10 py-4 text-sm font-semibold tracking-widest transition duration-300">
+                   class="inline-block bg-[#D6A56D] hover:bg-[#B77B45] text-[#30251F] px-9 py-4 text-[10px] tracking-[0.2em] font-semibold transition duration-300">
                     RESERVE YOUR TABLE
                 </a>
+
             @endauth
 
         </div>
+
     </section>
 
 
     {{-- ========================================== --}}
     {{-- FOOTER                                    --}}
     {{-- ========================================== --}}
-    {{-- Menampilkan identitas, navigasi, dan filosofi ANTEA. --}}
-    <footer class="bg-[#211B17] text-white py-12">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
-            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+    {{-- Bagian footer berisi identitas restoran, navigasi, filosofi, dan informasi hak cipta. --}}
+    <footer class="bg-[#211B17] text-[#E9DFD0]">
 
-                {{-- Informasi identitas restoran. --}}
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-8">
+
+            {{-- Membagi footer menjadi tiga kolom informasi pada layar berukuran sedang ke atas. --}}
+            <div class="grid md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
+
+                {{-- Kolom pertama: identitas dan deskripsi singkat restoran ANTEA. --}}
                 <div>
-                    <h3 class="font-serif text-3xl text-[#D6A56D] mb-3">
+
+                    {{-- Nama restoran ditampilkan sebagai identitas utama footer. --}}
+                    <h3 class="font-serif text-4xl text-[#D6A56D] mb-4">
                         ANTEA
                     </h3>
-                    <p class="text-gray-400 text-sm leading-6 max-w-xs">
-                        Modern Casual Dining. A place to enjoy good food
-                        and create great moments.
+
+                    {{-- Deskripsi singkat mengenai konsep restoran. --}}
+                    <p class="text-[#B9AA9D] text-xs leading-7 max-w-xs">
+                        Modern Casual Dining.
+                        A place to enjoy good food and create great moments.
                     </p>
+
                 </div>
 
-                {{-- Tautan navigasi halaman aplikasi. --}}
+                {{-- Kolom kedua: navigasi untuk memudahkan pengunjung berpindah halaman. --}}
                 <div>
-                    <h4 class="font-semibold mb-4">Explore</h4>
-                    <div class="flex flex-col gap-3 text-sm text-gray-400">
-                        <a href="{{ route('home') }}" class="hover:text-[#D6A56D]">Home</a>
-                        <a href="{{ route('menus.index') }}" class="hover:text-[#D6A56D]">Our Menu</a>
-                        <a href="{{ route('login') }}" class="hover:text-[#D6A56D]">Reservation</a>
+
+                    <p class="text-[#D6A56D] text-[10px] tracking-[0.2em] uppercase mb-6">
+                        Explore
+                    </p>
+
+                    <div class="flex flex-col gap-4 text-xs text-[#B9AA9D]">
+
+                        {{-- Mengarahkan pengunjung kembali ke halaman utama. --}}
+                        <a href="{{ route('home') }}"
+                           class="hover:text-[#D6A56D] transition">
+                            Home
+                        </a>
+
+                        {{-- Mengarahkan pengunjung ke halaman daftar menu. --}}
+                        <a href="{{ route('menus.index') }}"
+                           class="hover:text-[#D6A56D] transition">
+                            Our Menu
+                        </a>
+
+                        {{-- Mengarahkan pengunjung ke halaman login sebelum melakukan reservasi. --}}
+                        <a href="{{ route('login') }}"
+                           class="hover:text-[#D6A56D] transition">
+                            Reservation
+                        </a>
+
                     </div>
+
                 </div>
 
-                {{-- Penjelasan filosofi restoran ANTEA. --}}
+                {{-- Kolom ketiga: menampilkan filosofi dan nilai yang ingin disampaikan restoran. --}}
                 <div>
-                    <h4 class="font-semibold mb-4">Our Philosophy</h4>
-                    <p class="text-gray-400 text-sm leading-6">
-                        Good food, warm atmosphere, and meaningful moments.
-                        That is the ANTEA experience.
+
+                    <p class="text-[#D6A56D] text-[10px] tracking-[0.2em] uppercase mb-6">
+                        Our Philosophy
                     </p>
+
+                    <p class="font-serif text-2xl text-[#E9DFD0] leading-relaxed">
+                        Good food, warm atmosphere, and meaningful moments.
+                    </p>
+
                 </div>
 
             </div>
 
-            {{-- Informasi hak cipta dan tahun berjalan. --}}
-            <div class="pt-7 text-center text-xs text-gray-500">
-                © {{ date('Y') }} ANTEA Modern Casual Dining. All Rights Reserved.
+            {{-- Menampilkan informasi hak cipta dengan tahun yang diperbarui secara otomatis. --}}
+            <div class="pt-7 text-center">
+
+                <p class="text-[10px] tracking-wide text-[#8F8175]">
+                    © {{ date('Y') }} ANTEA Modern Casual Dining. All Rights Reserved.
+                </p>
+
             </div>
 
         </div>
+
     </footer>
 
 </x-app-layout>
